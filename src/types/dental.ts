@@ -104,3 +104,22 @@ export interface StoreSummary {
   reviewStatus: ReviewStatus;
   verdict: ReviewVerdict;
 }
+
+export interface AnomalySummary {
+  id: string;
+  patientName: string;
+  treatmentItem: string;
+  anomalyType: AnomalyType;
+  status: AnomalyStatus;
+  discrepancy: number;
+  latestMessage?: string;
+  latestMessageTime?: string;
+}
+
+export interface HandoverSummary {
+  checks: HandoverCheckItem[];
+  remark: string;
+  submittedBy: string;
+  submittedAt: string;
+  hasHandover: boolean;
+}

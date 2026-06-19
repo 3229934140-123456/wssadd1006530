@@ -1,0 +1,233 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 40rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+  padding: 48rpx $page-padding 36rpx;
+  color: $color-text-white;
+}
+
+.headerTitle {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  margin-bottom: 8rpx;
+}
+
+.headerSubtitle {
+  font-size: $font-size-sm;
+  opacity: 0.85;
+}
+
+.filterBar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 20rpx;
+  flex-wrap: wrap;
+}
+
+.filterItem {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: $radius-sm;
+  padding: 8rpx 16rpx;
+}
+
+.filterLabel {
+  font-size: $font-size-xs;
+  opacity: 0.85;
+}
+
+.filterValue {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.tabs {
+  display: flex;
+  gap: 12rpx;
+  padding: 20rpx $page-padding;
+  overflow-x: auto;
+}
+
+.tab {
+  padding: 10rpx 24rpx;
+  border-radius: $radius-round;
+  background: $color-bg-card;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  white-space: nowrap;
+  font-weight: $font-weight-medium;
+}
+
+.tabActive {
+  background: $color-primary;
+  color: $color-text-white;
+}
+
+.content {
+  padding: 0 $page-padding;
+}
+
+.groupHeader {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin: 12rpx 0 16rpx;
+  display: block;
+}
+
+.recordCard {
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  padding: 20rpx 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: $shadow-card;
+}
+
+.recordTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+  gap: 12rpx;
+}
+
+.recordLeft {
+  flex: 1;
+  min-width: 0;
+}
+
+.storeName {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.recordDate {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.recordStatus {
+  font-size: 20rpx;
+  padding: 4rpx 14rpx;
+  border-radius: $radius-round;
+  font-weight: $font-weight-medium;
+  flex-shrink: 0;
+}
+
+.statusApproved {
+  background: rgba($color-success, 0.1);
+  color: $color-success;
+}
+
+.statusRejected {
+  background: rgba($color-danger, 0.1);
+  color: $color-danger;
+}
+
+.statusPending {
+  background: rgba($color-warning, 0.1);
+  color: $color-warning;
+}
+
+.recordRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 6rpx 0;
+}
+
+.recordLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.recordValue {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  font-weight: $font-weight-medium;
+}
+
+.rejectReason {
+  background: rgba($color-danger, 0.04);
+  border-radius: $radius-sm;
+  padding: 12rpx 16rpx;
+  margin-top: 10rpx;
+  border-left: 4rpx solid $color-danger;
+}
+
+.rejectReasonLabel {
+  font-size: $font-size-xs;
+  color: $color-danger;
+  font-weight: $font-weight-medium;
+  margin-bottom: 4rpx;
+  display: block;
+}
+
+.rejectReasonText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+}
+
+.emptySection {
+  text-align: center;
+  padding: 80rpx 40rpx;
+}
+
+.emptyIcon {
+  font-size: 80rpx;
+  opacity: 0.3;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.emptyTitle {
+  font-size: $font-size-md;
+  color: $color-text-tertiary;
+  font-weight: $font-weight-semibold;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.emptySubtitle {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.groupSection {
+  margin-bottom: 32rpx;
+}
+
+.verdictTag {
+  font-size: 20rpx;
+  padding: 2rpx 10rpx;
+  border-radius: $radius-round;
+  margin-left: 8rpx;
+  font-weight: $font-weight-medium;
+}
+
+.verdictBlocked {
+  background: rgba($color-danger, 0.1);
+  color: $color-danger;
+}
+
+.verdictCaution {
+  background: rgba($color-warning, 0.1);
+  color: $color-warning;
+}
+
+.verdictClear {
+  background: rgba($color-success, 0.1);
+  color: $color-success;
+}

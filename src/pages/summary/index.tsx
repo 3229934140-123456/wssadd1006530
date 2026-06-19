@@ -1,5 +1,6 @@
-import React, { useMemo } from 'react';
-import { View, Text } from '@tarojs/components';
+import React, { useState, useMemo } from 'react';
+import { View, Text, Picker } from '@tarojs/components';
+import Taro from '@tarojs/taro';
 import dayjs from 'dayjs';
 import classnames from 'classnames';
 import { useAppStore } from '@/store/useStore';
@@ -15,14 +16,21 @@ const reviewStatusLabels: Record<string, string> = {
   rejected: '已退回',
 };
 
+const verdictLabels: Record<string, string> = {
+  clear: '可放行',
+  caution: '需关注',
+  blocked: '不可放行',
+};
+
 const SummaryPage = () => {
-  const { getStoreSummaryList } = useAppStore();
+  const { selectedDate, setSelectedDate, getStoreSummaryList } = useAppStore();
   const reviewRecordsState = useAppStore((s) => s.reviewRecords);
-  const selectedDate = useAppStore((s) => s.selectedDate);
+  const anomaliesState = useAppStore((s) => s.anomalies);
+  const handoverRecordsState = useAppStore((s) => s.handoverRecords);
 
   const summaryList = useMemo(() => {
     return getStoreSummaryList(selectedDate);
-  }, [selectedDate, reviewRecordsState]);
+  }, [selectedDate, reviewRecordsState, anomaliesState, handoverRecordsState]);
 
   const totals = useMemo(() => {
     return summaryList.reduce(
@@ -37,14 +45,31 @@ const SummaryPage = () => {
     );
   }, [summaryList]);
 
+  const onDateChange = (e) => {
+    setSelectedDate(e.detail.value);
+  };
+
+  const goToHistory = () => {
+    Taro.navigateTo({ url: '/pages/history/index' });
+  };
+
   return (
     <View className={styles.page}>
       <View className={styles.header}>
         <Text className={styles.headerTitle}>日报汇总</Text>
         <Text className={styles.headerSubtitle}>{dayjs(selectedDate).format('YYYY年MM月DD日')} 全部门店</Text>
-        <View className={styles.dateRow}>
-          <Text className={styles.dateLabel}>汇总日期</Text>
-          <Text className={styles.dateValue}>{dayjs(selectedDate).format('MM月DD日')}</Text>
+        <View className={styles.topRow}>
+          <Picker mode="date" value={selectedDate} onChange={onDateChange}>
+            <View className={styles.dateRow}>
+              <Text className={styles.dateLabel}>汇总日期</Text>
+              <View className={styles.datePicker}>
+                <Text>{dayjs(selectedDate).format('MM月DD日')} ▾</Text>
+              </View>
+            </View>
+          </Picker>
+          <View className={styles.historyEntry} onClick={goToHistory}>
+            <Text>📋 复核历史</Text>
+          </View>
         </View>
       </View>
 
@@ -88,16 +113,30 @@ const SummaryPage = () => {
           return (
             <View key={store.storeId} className={styles.storeCard}>
               <View className={styles.storeCardHeader}>
-                <Text className={styles.storeName}>{store.storeName}</Text>
+                <View className={styles.storeLeft}>
+                  <Text className={styles.storeName}>{store.storeName}</Text>
+                  <View className={styles.reviewStatusLine}>
+                    <Text
+                      className={classnames(
+                        styles.statusTag,
+                        store.reviewStatus === 'approved' && styles.statusApproved,
+                        store.reviewStatus === 'rejected' && styles.statusRejected,
+                        store.reviewStatus === 'pending' && styles.statusPending,
+                      )}
+                    >
+                      {reviewStatusLabels[store.reviewStatus]}
+                    </Text>
+                  </View>
+                </View>
                 <Text
                   className={classnames(
-                    styles.statusTag,
-                    store.reviewStatus === 'approved' && styles.statusApproved,
-                    store.reviewStatus === 'rejected' && styles.statusRejected,
-                    store.reviewStatus === 'pending' && styles.statusPending,
+                    styles.verdictTag,
+                    store.verdict === 'blocked' && styles.verdictBlocked,
+                    store.verdict === 'caution' && styles.verdictCaution,
+                    store.verdict === 'clear' && styles.verdictClear,
                   )}
                 >
-                  {reviewStatusLabels[store.reviewStatus]}
+                  {verdictLabels[store.verdict]}
                 </Text>
               </View>
 

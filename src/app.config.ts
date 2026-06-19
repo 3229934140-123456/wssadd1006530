@@ -4,7 +4,8 @@ export default defineAppConfig({
     'pages/anomaly/index',
     'pages/handover/index',
     'pages/review/index',
-    'pages/summary/index'
+    'pages/summary/index',
+    'pages/history/index'
   ],
   window: {
     backgroundTextStyle: 'light',

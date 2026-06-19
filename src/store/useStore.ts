@@ -1,11 +1,15 @@
 import { create } from 'zustand';
 import Taro from '@tarojs/taro';
 import dayjs from 'dayjs';
-import type { AnomalyRecord, AnomalyStatus, HandoverRecord, HandoverCheckItem, ReviewRecord, ReviewStatus, ReviewVerdict } from '@/types/dental';
+import type {
+  AnomalyRecord, AnomalyStatus, HandoverRecord, HandoverCheckItem,
+  ReviewRecord, ReviewStatus, ReviewVerdict, AnomalySummary, HandoverSummary
+} from '@/types/dental';
 import { initialAnomalies } from '@/data/anomaly';
 import { initialHandoverHistory } from '@/data/handover';
 import { getDailySummary } from '@/data/daily';
 import { storeList } from '@/data/daily';
+import { anomalyTypeLabels, anomalyStatusLabels } from '@/data/anomaly';
 
 const makeKey = (storeId: string, date: string) => `${storeId}_${date}`;
 
@@ -14,7 +18,7 @@ const STORAGE_KEY = 'dental_daily_store';
 interface PersistedState {
   anomalies: Record<string, AnomalyRecord[]>;
   handoverRecords: Record<string, HandoverRecord[]>;
-  reviewRecords: Record<string, ReviewRecord>;
+  reviewRecords: Record<string, ReviewRecord[]>;
 }
 
 const loadPersistedState = (): PersistedState | null => {
@@ -56,12 +60,14 @@ interface AppState {
   selectedDate: string;
   anomalies: Record<string, AnomalyRecord[]>;
   handoverRecords: Record<string, HandoverRecord[]>;
-  reviewRecords: Record<string, ReviewRecord>;
+  reviewRecords: Record<string, ReviewRecord[]>;
 
   setSelectedStore: (storeId: string) => void;
   setSelectedDate: (date: string) => void;
 
   getAnomalies: (storeId: string, date: string) => AnomalyRecord[];
+  getAnomalySummaries: (storeId: string, date: string) => AnomalySummary[];
+  getHandoverSummary: (storeId: string, date: string) => HandoverSummary;
   sendMessage: (storeId: string, date: string, anomalyId: string, content: string) => void;
   updateAnomalyStatus: (storeId: string, date: string, anomalyId: string, status: AnomalyStatus) => void;
   getUnresolvedCount: (storeId: string, date: string) => number;
@@ -71,6 +77,8 @@ interface AppState {
   submitHandover: (storeId: string, storeName: string, date: string, checks: HandoverCheckItem[], remark: string, submittedBy: string) => void;
 
   getReviewForStore: (storeId: string, date: string) => ReviewRecord | undefined;
+  getReviewHistory: (storeId: string, date: string) => ReviewRecord[];
+  getAllReviewHistory: () => ReviewRecord[];
   submitReview: (storeId: string, storeName: string, date: string, status: ReviewStatus, rejectReason?: string) => void;
   getVerdict: (storeId: string, date: string) => ReviewVerdict;
   getStoreSummaryList: (date: string) => Array<{
@@ -102,6 +110,43 @@ export const useAppStore = create<AppState>((set, get) => ({
   getAnomalies: (storeId, date) => {
     const key = makeKey(storeId, date);
     return get().anomalies[key] || [];
+  },
+
+  getAnomalySummaries: (storeId, date) => {
+    const records = get().getAnomalies(storeId, date);
+    return records.map((r) => {
+      const latestMsg = r.messages.length > 0 ? r.messages[r.messages.length - 1] : undefined;
+      return {
+        id: r.id,
+        patientName: r.patientName,
+        treatmentItem: r.treatmentItem,
+        anomalyType: r.anomalyType,
+        status: r.status,
+        discrepancy: r.discrepancy,
+        latestMessage: latestMsg?.content,
+        latestMessageTime: latestMsg?.time,
+      };
+    });
+  },
+
+  getHandoverSummary: (storeId, date) => {
+    const handover = get().getHandoverForDate(storeId, date);
+    if (!handover) {
+      return {
+        checks: [],
+        remark: '',
+        submittedBy: '',
+        submittedAt: '',
+        hasHandover: false,
+      };
+    }
+    return {
+      checks: handover.checks,
+      remark: handover.remark,
+      submittedBy: handover.submittedBy,
+      submittedAt: handover.submittedAt,
+      hasHandover: true,
+    };
   },
 
   sendMessage: (storeId, date, anomalyId, content) => {
@@ -179,12 +224,27 @@ export const useAppStore = create<AppState>((set, get) => ({
 
     const reviewKey = makeKey(storeId, date);
     set((state) => {
-      const existing = state.reviewRecords[reviewKey];
-      if (existing && existing.status === 'rejected') {
-        const updated = { ...existing, status: 'pending' as ReviewStatus, rejectReason: '' };
-        return { reviewRecords: { ...state.reviewRecords, [reviewKey]: updated } };
+      const existingHistory = state.reviewRecords[reviewKey];
+      if (existingHistory && existingHistory.length > 0) {
+        const last = existingHistory[existingHistory.length - 1];
+        if (last.status === 'rejected') {
+          const verdict = computeVerdictFromData(storeId, date, state.anomalies, state.handoverRecords);
+          const pendingReview: ReviewRecord = {
+            id: `rev_${Date.now()}`,
+            storeId,
+            storeName,
+            date,
+            status: 'pending',
+            verdict,
+            reviewer: '',
+            reviewedAt: '',
+            rejectReason: '',
+          };
+          return { reviewRecords: { ...state.reviewRecords, [reviewKey]: [...existingHistory, pendingReview] } };
+        }
+        return state;
       }
-      if (!existing) {
+      if (!existingHistory || existingHistory.length === 0) {
         const verdict = computeVerdictFromData(storeId, date, state.anomalies, state.handoverRecords);
         const newReview: ReviewRecord = {
           id: `rev_${Date.now()}`,
@@ -197,7 +257,7 @@ export const useAppStore = create<AppState>((set, get) => ({
           reviewedAt: '',
           rejectReason: '',
         };
-        return { reviewRecords: { ...state.reviewRecords, [reviewKey]: newReview } };
+        return { reviewRecords: { ...state.reviewRecords, [reviewKey]: [newReview] } };
       }
       return state;
     });
@@ -207,7 +267,22 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   getReviewForStore: (storeId, date) => {
     const key = makeKey(storeId, date);
-    return get().reviewRecords[key];
+    const history = get().reviewRecords[key];
+    if (!history || history.length === 0) return undefined;
+    return history[history.length - 1];
+  },
+
+  getReviewHistory: (storeId, date) => {
+    const key = makeKey(storeId, date);
+    return [...(get().reviewRecords[key] || [])].reverse();
+  },
+
+  getAllReviewHistory: () => {
+    const all: ReviewRecord[] = [];
+    Object.values(get().reviewRecords).forEach((list) => {
+      all.push(...list);
+    });
+    return all.sort((a, b) => (b.reviewedAt || '').localeCompare(a.reviewedAt || ''));
   },
 
   submitReview: (storeId, storeName, date, status, rejectReason = '') => {
@@ -225,9 +300,10 @@ export const useAppStore = create<AppState>((set, get) => ({
       reviewedAt: dayjs().format('YYYY-MM-DD HH:mm'),
       rejectReason: status === 'rejected' ? rejectReason : '',
     };
-    set((state) => ({
-      reviewRecords: { ...state.reviewRecords, [reviewKey]: record },
-    }));
+    set((state) => {
+      const existing = state.reviewRecords[reviewKey] || [];
+      return { reviewRecords: { ...state.reviewRecords, [reviewKey]: [...existing, record] } };
+    });
     get()._persist();
   },
 
@@ -245,7 +321,8 @@ export const useAppStore = create<AppState>((set, get) => ({
       const unresolvedCount = storeAnomalies.filter((r) => r.status !== 'resolved').length;
       const storeHandovers = handoverRecords[store.storeId] || [];
       const handoverDone = storeHandovers.some((r) => r.date === date);
-      const review = reviewRecords[key];
+      const reviewHistory = reviewRecords[key];
+      const lastReview = reviewHistory && reviewHistory.length > 0 ? reviewHistory[reviewHistory.length - 1] : undefined;
       const verdict = computeVerdictFromData(store.storeId, date, anomalies, handoverRecords);
       return {
         storeId: store.storeId,
@@ -256,7 +333,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         totalOwed: summary?.totalOwed || 0,
         unresolvedAnomalyCount: unresolvedCount,
         handoverDone,
-        reviewStatus: review?.status || 'pending',
+        reviewStatus: lastReview?.status || 'pending',
         verdict,
       };
     });

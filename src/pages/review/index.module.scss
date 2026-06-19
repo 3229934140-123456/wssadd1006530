@@ -23,10 +23,16 @@
   opacity: 0.85;
 }
 
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
 .dateRow {
   display: flex;
   align-items: center;
-  margin-top: 20rpx;
   gap: 12rpx;
 }
 
@@ -41,6 +47,18 @@
   background: rgba(255, 255, 255, 0.2);
   border-radius: $radius-sm;
   padding: 6rpx 16rpx;
+}
+
+.historyEntry {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: $radius-sm;
+  padding: 6rpx 16rpx;
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-white;
 }
 
 .statsRow {
@@ -80,8 +98,12 @@
   .statValue { color: $color-warning; }
 }
 
-.statClear {
+.statApproved {
   .statValue { color: $color-success; }
+}
+
+.statPending {
+  .statValue { color: $color-warning; }
 }
 
 .content {
@@ -99,14 +121,51 @@
 .storeCardHeader {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20rpx;
+  align-items: flex-start;
+  margin-bottom: 16rpx;
+  gap: 12rpx;
+}
+
+.storeLeft {
+  flex: 1;
+  min-width: 0;
 }
 
 .storeName {
   font-size: $font-size-lg;
   font-weight: $font-weight-semibold;
   color: $color-text-primary;
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.reviewStatusLine {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  flex-wrap: wrap;
+}
+
+.reviewStatusTag {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-round;
+  font-weight: $font-weight-medium;
+}
+
+.reviewStatusPending {
+  background: rgba($color-warning, 0.1);
+  color: $color-warning;
+}
+
+.reviewStatusApproved {
+  background: rgba($color-success, 0.1);
+  color: $color-success;
+}
+
+.reviewStatusRejected {
+  background: rgba($color-danger, 0.1);
+  color: $color-danger;
 }
 
 .verdictBadge {
@@ -114,6 +173,7 @@
   padding: 6rpx 20rpx;
   font-size: $font-size-xs;
   font-weight: $font-weight-medium;
+  flex-shrink: 0;
 }
 
 .verdictBlocked {
@@ -134,7 +194,7 @@
 .storeMetrics {
   display: flex;
   gap: 12rpx;
-  margin-bottom: 20rpx;
+  margin-bottom: 16rpx;
 }
 
 .metric {
@@ -163,34 +223,151 @@
   .metricValue { color: $color-danger; }
 }
 
-.reviewStatusRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16rpx 0;
+.expandHint {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+  text-align: center;
+  padding-top: 8rpx;
   border-top: 1rpx solid $color-divider;
 }
 
-.reviewStatusLabel {
+.sectionTitle {
   font-size: $font-size-sm;
-  color: $color-text-secondary;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin: 16rpx 0 12rpx;
+  display: block;
 }
 
-.reviewStatusValue {
-  font-size: $font-size-sm;
+.sectionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rpx 0;
+}
+
+.sectionLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.sectionValue {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
   font-weight: $font-weight-medium;
 }
 
-.reviewPending {
+.sectionValueDanger {
+  color: $color-danger;
+}
+
+.anomalyList {
+  background: $color-bg-page;
+  border-radius: $radius-sm;
+  padding: 4rpx 0;
+}
+
+.anomalyItem {
+  padding: 16rpx;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.anomalyTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6rpx;
+  gap: 8rpx;
+}
+
+.anomalyPatient {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.anomalyStatus {
+  font-size: 20rpx;
+  padding: 2rpx 10rpx;
+  border-radius: $radius-round;
+  font-weight: $font-weight-medium;
+  flex-shrink: 0;
+}
+
+.anomalyStatusPending {
+  background: rgba($color-warning, 0.1);
   color: $color-warning;
 }
 
-.reviewApproved {
+.anomalyStatusFollowed {
+  background: rgba($color-info, 0.1);
+  color: $color-info;
+}
+
+.anomalyStatusResolved {
+  background: rgba($color-success, 0.1);
   color: $color-success;
 }
 
-.reviewRejected {
+.anomalyMiddle {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  margin-bottom: 4rpx;
+}
+
+.anomalyMsg {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+  line-height: 1.4;
+  background: rgba($color-primary, 0.04);
+  padding: 6rpx 10rpx;
+  border-radius: $radius-xs;
+}
+
+.emptySection {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  text-align: center;
+  padding: 24rpx;
+  background: $color-bg-page;
+  border-radius: $radius-sm;
+}
+
+.checksList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-bottom: 12rpx;
+}
+
+.checkTag {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-round;
+  white-space: nowrap;
+}
+
+.checkTagDone {
+  background: rgba($color-success, 0.1);
+  color: $color-success;
+}
+
+.checkTagUndone {
+  background: rgba($color-danger, 0.1);
   color: $color-danger;
+}
+
+.remarkText {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  background: $color-bg-page;
+  padding: 12rpx;
+  border-radius: $radius-sm;
+  line-height: $line-height-normal;
 }
 
 .rejectReason {
@@ -213,6 +390,70 @@
   font-size: $font-size-sm;
   color: $color-text-secondary;
   line-height: $line-height-normal;
+}
+
+.historyTimeline {
+  background: $color-bg-page;
+  border-radius: $radius-sm;
+  padding: 4rpx 0;
+  margin: 8rpx 0;
+}
+
+.historyItem {
+  padding: 12rpx 16rpx;
+  border-bottom: 1rpx solid $color-divider;
+  position: relative;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.historyHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4rpx;
+}
+
+.historyStatus {
+  font-size: 20rpx;
+  padding: 2rpx 10rpx;
+  border-radius: $radius-round;
+  font-weight: $font-weight-medium;
+}
+
+.historyApproved {
+  background: rgba($color-success, 0.1);
+  color: $color-success;
+}
+
+.historyRejected {
+  background: rgba($color-danger, 0.1);
+  color: $color-danger;
+}
+
+.historyPending {
+  background: rgba($color-warning, 0.1);
+  color: $color-warning;
+}
+
+.historyTime {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+}
+
+.historyReviewer {
+  font-size: 20rpx;
+  color: $color-text-secondary;
+  margin-bottom: 4rpx;
+  display: block;
+}
+
+.historyReason {
+  font-size: 20rpx;
+  color: $color-danger;
+  line-height: 1.4;
 }
 
 .actions {
