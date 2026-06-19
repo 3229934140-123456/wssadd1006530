@@ -80,12 +80,19 @@ const HandoverPage = () => {
       </View>
 
       <View className={styles.content}>
-        {isRejected && reviewRecord.rejectReason && !resubmitMode && (
+        {isRejected && !resubmitMode && (
           <View className={styles.rejectBanner}>
             <Text className={styles.rejectBannerIcon}>⚠</Text>
             <View className={styles.rejectBannerContent}>
               <Text className={styles.rejectBannerTitle}>院长已退回</Text>
-              <Text className={styles.rejectBannerText}>{reviewRecord.rejectReason}</Text>
+              {(reviewRecord.rejectReasons || []).filter((r) => r.checked).length > 0 && (
+                <View className={styles.rejectReasonTags}>
+                  {(reviewRecord.rejectReasons || []).filter((r) => r.checked).map((r) => (
+                    <Text key={r.key} className={styles.rejectReasonTag}>✗ {r.label}</Text>
+                  ))}
+                </View>
+              )}
+              {reviewRecord.rejectReason && <Text className={styles.rejectBannerText}>{reviewRecord.rejectReason}</Text>}
             </View>
           </View>
         )}

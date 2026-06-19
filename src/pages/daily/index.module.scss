@@ -320,3 +320,20 @@
   line-height: $line-height-normal;
   display: block;
 }
+
+.rejectReasonTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-top: 8rpx;
+  margin-bottom: 4rpx;
+}
+
+.rejectReasonTag {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-round;
+  background: rgba($color-danger, 0.08);
+  color: $color-danger;
+  font-weight: $font-weight-medium;
+}

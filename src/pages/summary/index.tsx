@@ -22,18 +22,39 @@ const verdictLabels: Record<string, string> = {
   blocked: '不可放行',
 };
 
+type SortKey = 'totalReceivable' | 'totalReceived' | 'totalOwed' | 'totalDiscrepancy' | 'unresolvedAnomalyCount';
+
+const sortOptions: Array<{ key: SortKey; label: string }> = [
+  { key: 'totalDiscrepancy', label: '差额' },
+  { key: 'totalOwed', label: '欠费' },
+  { key: 'unresolvedAnomalyCount', label: '异常数' },
+  { key: 'totalReceivable', label: '应收' },
+  { key: 'totalReceived', label: '实收' },
+];
+
 const SummaryPage = () => {
   const { selectedDate, setSelectedDate, getStoreSummaryList } = useAppStore();
   const reviewRecordsState = useAppStore((s) => s.reviewRecords);
   const anomaliesState = useAppStore((s) => s.anomalies);
   const handoverRecordsState = useAppStore((s) => s.handoverRecords);
 
-  const summaryList = useMemo(() => {
+  const [sortKey, setSortKey] = useState<SortKey>('totalDiscrepancy');
+
+  const rawSummaryList = useMemo(() => {
     return getStoreSummaryList(selectedDate);
   }, [selectedDate, reviewRecordsState, anomaliesState, handoverRecordsState]);
 
+  const summaryList = useMemo(() => {
+    return [...rawSummaryList].sort((a, b) => {
+      if (sortKey === 'unresolvedAnomalyCount') {
+        return b[sortKey] - a[sortKey];
+      }
+      return b[sortKey] - a[sortKey];
+    });
+  }, [rawSummaryList, sortKey]);
+
   const totals = useMemo(() => {
-    return summaryList.reduce(
+    return rawSummaryList.reduce(
       (acc, s) => ({
         totalReceivable: acc.totalReceivable + s.totalReceivable,
         totalReceived: acc.totalReceived + s.totalReceived,
@@ -43,7 +64,7 @@ const SummaryPage = () => {
       }),
       { totalReceivable: 0, totalReceived: 0, totalDiscrepancy: 0, totalOwed: 0, unresolvedAnomalyCount: 0 }
     );
-  }, [summaryList]);
+  }, [rawSummaryList]);
 
   const onDateChange = (e) => {
     setSelectedDate(e.detail.value);
@@ -99,6 +120,19 @@ const SummaryPage = () => {
             <Text className={styles.totalMetricLabel}>未解决异常</Text>
           </View>
         </View>
+      </View>
+
+      <View className={styles.sortBar}>
+        <Text className={styles.sortLabel}>排序：</Text>
+        {sortOptions.map((opt) => (
+          <Text
+            key={opt.key}
+            className={classnames(styles.sortTab, sortKey === opt.key && styles.sortTabActive)}
+            onClick={() => setSortKey(opt.key)}
+          >
+            {opt.label}{sortKey === opt.key ? ' ↓' : ''}
+          </Text>
+        ))}
       </View>
 
       <View className={styles.content}>

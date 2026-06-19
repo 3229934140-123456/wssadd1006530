@@ -1,5 +1,6 @@
 export default defineAppConfig({
   pages: [
+    'pages/workspace/index',
     'pages/daily/index',
     'pages/anomaly/index',
     'pages/handover/index',
@@ -19,8 +20,8 @@ export default defineAppConfig({
     backgroundColor: '#ffffff',
     borderStyle: 'white',
     list: [
+      { pagePath: 'pages/workspace/index', text: '工作台' },
       { pagePath: 'pages/daily/index', text: '日结' },
-      { pagePath: 'pages/anomaly/index', text: '异常' },
       { pagePath: 'pages/handover/index', text: '交班' },
       { pagePath: 'pages/review/index', text: '复核' },
       { pagePath: 'pages/summary/index', text: '汇总' }

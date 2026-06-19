@@ -508,6 +508,43 @@
   border: 2rpx solid $color-border;
 }
 
+.rejectReasonChecks {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.rejectReasonCheck {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 14rpx 16rpx;
+  background: $color-bg-page;
+  border-radius: $radius-sm;
+  border: 2rpx solid transparent;
+}
+
+.rejectReasonCheckActive {
+  border-color: $color-danger;
+  background: rgba($color-danger, 0.04);
+}
+
+.rejectReasonCheckIcon {
+  font-size: $font-size-lg;
+  color: $color-text-tertiary;
+  flex-shrink: 0;
+}
+
+.rejectReasonCheckActive .rejectReasonCheckIcon {
+  color: $color-danger;
+}
+
+.rejectReasonCheckLabel {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+}
+
 .rejectActions {
   display: flex;
   gap: 16rpx;

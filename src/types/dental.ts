@@ -79,6 +79,20 @@ export interface HandoverRecord {
 
 export type ReviewVerdict = 'clear' | 'caution' | 'blocked';
 export type ReviewStatus = 'pending' | 'approved' | 'rejected';
+export type RejectReasonKey = 'owed_list' | 'anomaly_explain' | 'handover_remark' | 'cash_pos_voucher';
+
+export interface RejectReasonItem {
+  key: RejectReasonKey;
+  label: string;
+  checked: boolean;
+}
+
+export const REJECT_REASON_OPTIONS: RejectReasonItem[] = [
+  { key: 'owed_list', label: '欠费名单未交接', checked: false },
+  { key: 'anomaly_explain', label: '异常说明不充分', checked: false },
+  { key: 'handover_remark', label: '交班备注缺失', checked: false },
+  { key: 'cash_pos_voucher', label: '现金/POS凭证未提供', checked: false },
+];
 
 export interface ReviewRecord {
   id: string;
@@ -90,6 +104,7 @@ export interface ReviewRecord {
   reviewer: string;
   reviewedAt: string;
   rejectReason: string;
+  rejectReasons: RejectReasonItem[];
 }
 
 export interface StoreSummary {

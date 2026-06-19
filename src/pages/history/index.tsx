@@ -48,7 +48,7 @@ const HistoryPage = () => {
   }, [reviewRecordsState, anomaliesState, handoverRecordsState]);
 
   const filteredRecords = useMemo(() => {
-    let records = allRecords;
+    let records = allRecords.filter((r) => r.date === selectedDate);
 
     if (storeIndex > 0) {
       const storeId = storeList[storeIndex - 1].storeId;
@@ -60,7 +60,7 @@ const HistoryPage = () => {
     }
 
     return records;
-  }, [allRecords, activeTab, storeIndex]);
+  }, [allRecords, selectedDate, activeTab, storeIndex]);
 
   const groupedByDate = useMemo(() => {
     const groups: Record<string, ReviewRecord[]> = {};
@@ -118,8 +118,8 @@ const HistoryPage = () => {
         {filteredRecords.length === 0 ? (
           <View className={styles.emptySection}>
             <Text className={styles.emptyIcon}>📭</Text>
-            <Text className={styles.emptyTitle}>暂无复核记录</Text>
-            <Text className={styles.emptySubtitle}>请选择其他日期或门店</Text>
+            <Text className={styles.emptyTitle}>当天暂无复核记录</Text>
+            <Text className={styles.emptySubtitle}>{dayjs(selectedDate).format('YYYY年MM月DD日')} 没有复核操作</Text>
           </View>
         ) : (
           Object.keys(groupedByDate).map((date) => (
@@ -172,10 +172,17 @@ const HistoryPage = () => {
                     </View>
                   )}
 
-                  {record.status === 'rejected' && record.rejectReason && (
+                  {record.status === 'rejected' && (
                     <View className={styles.rejectReason}>
                       <Text className={styles.rejectReasonLabel}>退回原因</Text>
-                      <Text className={styles.rejectReasonText}>{record.rejectReason}</Text>
+                      {(record.rejectReasons || []).filter((r) => r.checked).length > 0 && (
+                        <View className={styles.rejectReasonTags}>
+                          {(record.rejectReasons || []).filter((r) => r.checked).map((r) => (
+                            <Text key={r.key} className={styles.rejectReasonTag}>✗ {r.label}</Text>
+                          ))}
+                        </View>
+                      )}
+                      {record.rejectReason && <Text className={styles.rejectReasonText}>{record.rejectReason}</Text>}
                     </View>
                   )}
 

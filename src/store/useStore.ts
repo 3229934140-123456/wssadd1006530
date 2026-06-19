@@ -3,7 +3,7 @@ import Taro from '@tarojs/taro';
 import dayjs from 'dayjs';
 import type {
   AnomalyRecord, AnomalyStatus, HandoverRecord, HandoverCheckItem,
-  ReviewRecord, ReviewStatus, ReviewVerdict, AnomalySummary, HandoverSummary
+  ReviewRecord, ReviewStatus, ReviewVerdict, AnomalySummary, HandoverSummary, RejectReasonItem
 } from '@/types/dental';
 import { initialAnomalies } from '@/data/anomaly';
 import { initialHandoverHistory } from '@/data/handover';
@@ -79,7 +79,7 @@ interface AppState {
   getReviewForStore: (storeId: string, date: string) => ReviewRecord | undefined;
   getReviewHistory: (storeId: string, date: string) => ReviewRecord[];
   getAllReviewHistory: () => ReviewRecord[];
-  submitReview: (storeId: string, storeName: string, date: string, status: ReviewStatus, rejectReason?: string) => void;
+  submitReview: (storeId: string, storeName: string, date: string, status: ReviewStatus, rejectReason?: string, rejectReasons?: RejectReasonItem[]) => void;
   getVerdict: (storeId: string, date: string) => ReviewVerdict;
   getStoreSummaryList: (date: string) => Array<{
     storeId: string;
@@ -239,6 +239,7 @@ export const useAppStore = create<AppState>((set, get) => ({
             reviewer: '',
             reviewedAt: '',
             rejectReason: '',
+            rejectReasons: [],
           };
           return { reviewRecords: { ...state.reviewRecords, [reviewKey]: [...existingHistory, pendingReview] } };
         }
@@ -256,6 +257,7 @@ export const useAppStore = create<AppState>((set, get) => ({
           reviewer: '',
           reviewedAt: '',
           rejectReason: '',
+          rejectReasons: [],
         };
         return { reviewRecords: { ...state.reviewRecords, [reviewKey]: [newReview] } };
       }
@@ -285,7 +287,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     return all.sort((a, b) => (b.reviewedAt || '').localeCompare(a.reviewedAt || ''));
   },
 
-  submitReview: (storeId, storeName, date, status, rejectReason = '') => {
+  submitReview: (storeId, storeName, date, status, rejectReason = '', rejectReasons = []) => {
     const reviewKey = makeKey(storeId, date);
     const { anomalies, handoverRecords } = get();
     const verdict = computeVerdictFromData(storeId, date, anomalies, handoverRecords);
@@ -299,6 +301,7 @@ export const useAppStore = create<AppState>((set, get) => ({
       reviewer: '陈院长',
       reviewedAt: dayjs().format('YYYY-MM-DD HH:mm'),
       rejectReason: status === 'rejected' ? rejectReason : '',
+      rejectReasons: status === 'rejected' ? rejectReasons : [],
     };
     set((state) => {
       const existing = state.reviewRecords[reviewKey] || [];

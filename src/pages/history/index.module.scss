@@ -180,6 +180,22 @@
   line-height: $line-height-normal;
 }
 
+.rejectReasonTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-bottom: 6rpx;
+}
+
+.rejectReasonTag {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-round;
+  background: rgba($color-danger, 0.08);
+  color: $color-danger;
+  font-weight: $font-weight-medium;
+}
+
 .emptySection {
   text-align: center;
   padding: 80rpx 40rpx;

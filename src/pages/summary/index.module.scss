@@ -114,6 +114,35 @@
   padding: 20rpx $page-padding 0;
 }
 
+.sortBar {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 16rpx $page-padding;
+  overflow-x: auto;
+}
+
+.sortLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  white-space: nowrap;
+}
+
+.sortTab {
+  font-size: $font-size-xs;
+  padding: 6rpx 16rpx;
+  border-radius: $radius-round;
+  background: $color-bg-card;
+  color: $color-text-secondary;
+  white-space: nowrap;
+  font-weight: $font-weight-medium;
+}
+
+.sortTabActive {
+  background: $color-primary;
+  color: $color-text-white;
+}
+
 .storeCard {
   background: $color-bg-card;
   border-radius: $radius-md;

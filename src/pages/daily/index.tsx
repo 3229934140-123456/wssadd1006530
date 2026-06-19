@@ -66,12 +66,13 @@ const DailyPage = () => {
   const reviewBanner = useMemo(() => {
     if (!reviewRecord) return null;
     if (reviewRecord.status === 'rejected') {
-      return { type: 'rejected' as const, text: reviewRecord.rejectReason };
+      const checkedReasons = (reviewRecord.rejectReasons || []).filter((r) => r.checked);
+      return { type: 'rejected' as const, text: reviewRecord.rejectReason, reasons: checkedReasons };
     }
     if (reviewRecord.status === 'approved') {
-      return { type: 'approved' as const, text: `${reviewRecord.reviewer}已于${reviewRecord.reviewedAt}通过复核` };
+      return { type: 'approved' as const, text: `${reviewRecord.reviewer}已于${reviewRecord.reviewedAt}通过复核`, reasons: [] };
     }
-    return { type: 'pending' as const, text: '已提交，等待院长复核' };
+    return { type: 'pending' as const, text: '已提交，等待院长复核', reasons: [] };
   }, [reviewRecord]);
 
   if (!summary) {
@@ -132,6 +133,13 @@ const DailyPage = () => {
               <Text className={classnames(styles.reviewBannerTitle, reviewBanner.type === 'rejected' && styles.reviewBannerRejected, reviewBanner.type === 'approved' && styles.reviewBannerApproved)}>
                 {reviewBanner.type === 'rejected' ? '院长已退回' : reviewBanner.type === 'approved' ? '复核已通过' : '待复核'}
               </Text>
+              {reviewBanner.reasons && reviewBanner.reasons.length > 0 && (
+                <View className={styles.rejectReasonTags}>
+                  {reviewBanner.reasons.map((r) => (
+                    <Text key={r.key} className={styles.rejectReasonTag}>✗ {r.label}</Text>
+                  ))}
+                </View>
+              )}
               {reviewBanner.text && <Text className={styles.reviewBannerText}>{reviewBanner.text}</Text>}
             </View>
           </View>

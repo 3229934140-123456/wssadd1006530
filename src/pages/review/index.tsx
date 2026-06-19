@@ -6,7 +6,8 @@ import classnames from 'classnames';
 import { useAppStore } from '@/store/useStore';
 import { storeList, getDailySummary } from '@/data/daily';
 import { anomalyTypeLabels, anomalyStatusLabels } from '@/data/anomaly';
-import type { AnomalySummary } from '@/types/dental';
+import type { AnomalySummary, RejectReasonItem } from '@/types/dental';
+import { REJECT_REASON_OPTIONS } from '@/types/dental';
 import styles from './index.module.scss';
 
 const formatAmount = (val: number): string => {
@@ -42,6 +43,9 @@ const ReviewPage = () => {
   const [expandedStoreId, setExpandedStoreId] = useState<string | null>(null);
   const [rejectingStoreId, setRejectingStoreId] = useState<string | null>(null);
   const [rejectReason, setRejectReason] = useState('');
+  const [rejectReasons, setRejectReasons] = useState<RejectReasonItem[]>(
+    REJECT_REASON_OPTIONS.map((r) => ({ ...r, checked: false }))
+  );
 
   const summaryList = useMemo(() => {
     return getStoreSummaryList(selectedDate);
@@ -69,6 +73,7 @@ const ReviewPage = () => {
   const handleRejectStart = (storeId: string) => {
     setRejectingStoreId(storeId);
     setRejectReason('');
+    setRejectReasons(REJECT_REASON_OPTIONS.map((r) => ({ ...r, checked: false })));
   };
 
   const handleRejectCancel = () => {
@@ -76,14 +81,20 @@ const ReviewPage = () => {
     setRejectReason('');
   };
 
+  const toggleRejectReason = (key: string) => {
+    setRejectReasons((prev) => prev.map((r) => r.key === key ? { ...r, checked: !r.checked } : r));
+  };
+
   const handleRejectConfirm = (storeId: string, storeName: string) => {
-    if (!rejectReason.trim()) {
-      Taro.showToast({ title: '请填写退回原因', icon: 'none', duration: 1500 });
+    const checkedReasons = rejectReasons.filter((r) => r.checked);
+    if (checkedReasons.length === 0 && !rejectReason.trim()) {
+      Taro.showToast({ title: '请勾选或填写退回原因', icon: 'none', duration: 1500 });
       return;
     }
-    submitReview(storeId, storeName, selectedDate, 'rejected', rejectReason.trim());
+    submitReview(storeId, storeName, selectedDate, 'rejected', rejectReason.trim(), rejectReasons);
     setRejectingStoreId(null);
     setRejectReason('');
+    setRejectReasons(REJECT_REASON_OPTIONS.map((r) => ({ ...r, checked: false })));
     Taro.showToast({ title: '已退回', icon: 'none', duration: 1500 });
   };
 
@@ -319,6 +330,19 @@ const ReviewPage = () => {
                     </View>
                   ) : isRejecting ? (
                     <>
+                      <Text className={styles.sectionTitle}>选择退回原因</Text>
+                      <View className={styles.rejectReasonChecks}>
+                        {rejectReasons.map((item) => (
+                          <View
+                            key={item.key}
+                            className={classnames(styles.rejectReasonCheck, item.checked && styles.rejectReasonCheckActive)}
+                            onClick={(e) => { e.stopPropagation(); toggleRejectReason(item.key); }}
+                          >
+                            <Text className={styles.rejectReasonCheckIcon}>{item.checked ? '☑' : '☐'}</Text>
+                            <Text className={styles.rejectReasonCheckLabel}>{item.label}</Text>
+                          </View>
+                        ))}
+                      </View>
                       <Textarea
                         className={styles.rejectInput}
                         placeholder="请填写退回原因，如：欠费名单未交接、异常未说明..."
