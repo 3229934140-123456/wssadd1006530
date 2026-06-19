@@ -1,0 +1,56 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  padding: 24rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  box-shadow: $shadow-card;
+  flex: 1;
+  min-width: 0;
+}
+
+.label {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  white-space: nowrap;
+}
+
+.value {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.discrepancy {
+  background: rgba($color-danger, 0.06);
+  .value {
+    color: $color-danger;
+  }
+}
+
+.owed {
+  background: rgba($color-warning, 0.06);
+  .value {
+    color: $color-warning;
+  }
+}
+
+.refund {
+  background: rgba($color-warning, 0.06);
+  .value {
+    color: $color-warning;
+  }
+}
+
+.prepaid {
+  background: rgba($color-prepaid, 0.06);
+  .value {
+    color: $color-prepaid;
+  }
+}

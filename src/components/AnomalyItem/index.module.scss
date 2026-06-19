@@ -1,0 +1,248 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.resolved {
+  opacity: 0.6;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-sm;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.patientName {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.typeTag {
+  font-size: $font-size-xs;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-xs;
+  white-space: nowrap;
+}
+
+.missing_cash {
+  background: rgba($color-danger, 0.1);
+  color: $color-danger;
+}
+
+.insurance_mismatch {
+  background: rgba($color-warning, 0.1);
+  color: $color-warning;
+}
+
+.discount_unexplained {
+  background: rgba($color-prepaid, 0.1);
+  color: $color-prepaid;
+}
+
+.payment_gap {
+  background: rgba($color-accent, 0.1);
+  color: $color-accent;
+}
+
+.expandIcon {
+  font-size: $font-size-xl;
+  color: $color-text-disabled;
+  transition: transform $transition-base;
+}
+
+.expanded {
+  transform: rotate(90deg);
+}
+
+.infoRow {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.infoLabel {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  width: 120rpx;
+  flex-shrink: 0;
+}
+
+.infoValue {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  flex: 1;
+  @include text-ellipsis;
+}
+
+.amountRow {
+  display: flex;
+  align-items: center;
+  margin-top: $spacing-sm;
+  padding: $spacing-sm;
+  background: $color-bg-page;
+  border-radius: $radius-sm;
+}
+
+.amountItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.amountLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.amountValue {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.discrepancyItem {
+  .discrepancyValue {
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    color: $color-danger;
+  }
+}
+
+.discrepancyValue {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-danger;
+}
+
+.descSection {
+  margin-top: $spacing-sm;
+  padding: $spacing-sm;
+  background: rgba($color-danger, 0.04);
+  border-radius: $radius-sm;
+  border-left: 6rpx solid $color-danger;
+}
+
+.descText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-loose;
+}
+
+.messageSection {
+  margin-top: $spacing-md;
+}
+
+.messageDivider {
+  height: 1rpx;
+  background: $color-divider;
+  margin-bottom: $spacing-md;
+}
+
+.messageTitle {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-sm;
+}
+
+.messageList {
+  margin-bottom: $spacing-md;
+}
+
+.messageBubble {
+  padding: $spacing-sm;
+  border-radius: $radius-sm;
+  margin-bottom: $spacing-sm;
+}
+
+.managerMsg {
+  background: rgba($color-primary, 0.06);
+  border-left: 4rpx solid $color-primary;
+}
+
+.frontDeskMsg {
+  background: rgba($color-warning, 0.06);
+  border-left: 4rpx solid $color-warning;
+}
+
+.messageMeta {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: 4rpx;
+}
+
+.messageSender {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.messageTime {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.messageContent {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+}
+
+.noMessages {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  text-align: center;
+  padding: $spacing-sm 0;
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.messageInput {
+  flex: 1;
+  height: 64rpx;
+  padding: 0 $spacing-md;
+  background: $color-bg-page;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+}
+
+.sendBtn {
+  @include button-reset;
+  height: 64rpx;
+  padding: 0 $spacing-lg;
+  background: $color-primary;
+  border-radius: $radius-sm;
+  transition: all $transition-base;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.sendBtnText {
+  font-size: $font-size-sm;
+  color: $color-text-white;
+  white-space: nowrap;
+}

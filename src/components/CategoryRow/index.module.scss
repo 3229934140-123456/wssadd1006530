@@ -1,0 +1,54 @@
+@use '@/styles/variables.scss' as *;
+
+.row {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:active {
+    background: $color-bg-hover;
+  }
+}
+
+.nameCell {
+  width: 120rpx;
+  flex-shrink: 0;
+}
+
+.name {
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  color: $color-text-primary;
+}
+
+.dataCell {
+  flex: 1;
+  text-align: right;
+  padding-right: 8rpx;
+}
+
+.amount {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.danger {
+  color: $color-danger;
+  font-weight: $font-weight-semibold;
+}
+
+.arrowCell {
+  width: 40rpx;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.arrow {
+  font-size: $font-size-xl;
+  color: $color-text-disabled;
+}
