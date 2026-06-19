@@ -2,14 +2,16 @@ import React, { useState, useMemo, useCallback } from 'react';
 import { View, Text, ScrollView } from '@tarojs/components';
 import classnames from 'classnames';
 import { useAppStore } from '@/store/useStore';
-import { anomalyData } from '@/data/anomaly';
 import { storeList } from '@/data/daily';
 import AnomalyItem from '@/components/AnomalyItem';
-import type { AnomalyRecord } from '@/types/dental';
+import type { AnomalyStatus } from '@/types/dental';
 import styles from './index.module.scss';
 
 const filterOptions = [
   { key: 'all', label: '全部' },
+  { key: 'pending', label: '待处理' },
+  { key: 'followed_up', label: '已跟进' },
+  { key: 'resolved', label: '已解决' },
   { key: 'missing_cash', label: '现金去向不明' },
   { key: 'insurance_mismatch', label: '医保不匹配' },
   { key: 'discount_unexplained', label: '减免未说明' },
@@ -17,47 +19,33 @@ const filterOptions = [
 ];
 
 const AnomalyPage = () => {
-  const { selectedStoreId } = useAppStore();
+  const { selectedStoreId, selectedDate, getAnomalies, sendMessage, updateAnomalyStatus, getUnresolvedCount } = useAppStore();
   const [activeFilter, setActiveFilter] = useState('all');
-  const [localAnomalies, setLocalAnomalies] = useState<Record<string, AnomalyRecord[]>>(anomalyData);
 
   const storeName = storeList.find((s) => s.storeId === selectedStoreId)?.storeName || '';
 
-  const anomalies = useMemo(() => {
-    const records = localAnomalies[selectedStoreId] || [];
+  const anomalies = useAppStore((s) => s.anomalies);
+
+  const currentAnomalies = useMemo(() => {
+    const records = getAnomalies(selectedStoreId, selectedDate);
     if (activeFilter === 'all') return records;
+    if (['pending', 'followed_up', 'resolved'].includes(activeFilter)) {
+      return records.filter((r) => r.status === activeFilter);
+    }
     return records.filter((r) => r.anomalyType === activeFilter);
-  }, [selectedStoreId, activeFilter, localAnomalies]);
+  }, [selectedStoreId, selectedDate, activeFilter, anomalies]);
 
   const unresolvedCount = useMemo(() => {
-    const records = localAnomalies[selectedStoreId] || [];
-    return records.filter((r) => !r.resolved).length;
-  }, [selectedStoreId, localAnomalies]);
+    return getUnresolvedCount(selectedStoreId, selectedDate);
+  }, [selectedStoreId, selectedDate, anomalies]);
 
   const handleSendMessage = useCallback((anomalyId: string, content: string) => {
-    setLocalAnomalies((prev) => {
-      const newAnomalies = { ...prev };
-      const storeRecords = [...(newAnomalies[selectedStoreId] || [])];
-      const idx = storeRecords.findIndex((r) => r.id === anomalyId);
-      if (idx !== -1) {
-        const record = { ...storeRecords[idx] };
-        record.messages = [
-          ...record.messages,
-          {
-            id: `msg_${Date.now()}`,
-            content,
-            sender: '李院长',
-            senderRole: 'manager' as const,
-            time: new Date().toLocaleString('zh-CN'),
-          },
-        ];
-        storeRecords[idx] = record;
-      }
-      newAnomalies[selectedStoreId] = storeRecords;
-      return newAnomalies;
-    });
-    console.info('[Anomaly] Message sent:', { anomalyId, content });
-  }, [selectedStoreId]);
+    sendMessage(selectedStoreId, selectedDate, anomalyId, content);
+  }, [selectedStoreId, selectedDate, sendMessage]);
+
+  const handleUpdateStatus = useCallback((anomalyId: string, status: AnomalyStatus) => {
+    updateAnomalyStatus(selectedStoreId, selectedDate, anomalyId, status);
+  }, [selectedStoreId, selectedDate, updateAnomalyStatus]);
 
   return (
     <View className={styles.page}>
@@ -86,12 +74,13 @@ const AnomalyPage = () => {
       </ScrollView>
 
       <View className={styles.list}>
-        {anomalies.length > 0 ? (
-          anomalies.map((record) => (
+        {currentAnomalies.length > 0 ? (
+          currentAnomalies.map((record) => (
             <AnomalyItem
               key={record.id}
               record={record}
               onSendMessage={handleSendMessage}
+              onUpdateStatus={handleUpdateStatus}
             />
           ))
         ) : (

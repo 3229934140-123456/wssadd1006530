@@ -1,6 +1,6 @@
 import type { HandoverRecord } from '@/types/dental';
 
-export const handoverHistory: Record<string, HandoverRecord[]> = {
+export const initialHandoverHistory: Record<string, HandoverRecord[]> = {
   'store_001': [
     {
       id: 'ho_001',

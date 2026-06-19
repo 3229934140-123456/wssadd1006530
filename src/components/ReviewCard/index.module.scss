@@ -1,0 +1,175 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+}
+
+.title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.verdictBadge {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 20rpx;
+  border-radius: $radius-round;
+}
+
+.verdictClear {
+  background: rgba($color-success, 0.1);
+}
+
+.verdictCaution {
+  background: rgba($color-warning, 0.1);
+}
+
+.verdictBlocked {
+  background: rgba($color-danger, 0.1);
+}
+
+.verdictIcon {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+}
+
+.verdictClear .verdictIcon {
+  color: $color-success;
+}
+
+.verdictCaution .verdictIcon {
+  color: $color-warning;
+}
+
+.verdictBlocked .verdictIcon {
+  color: $color-danger;
+}
+
+.verdictText {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  white-space: nowrap;
+}
+
+.verdictClear .verdictText {
+  color: $color-success;
+}
+
+.verdictCaution .verdictText {
+  color: $color-warning;
+}
+
+.verdictBlocked .verdictText {
+  color: $color-danger;
+}
+
+.checkList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.checkItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid $color-divider;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.checkIcon {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: $radius-round;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-bold;
+  flex-shrink: 0;
+}
+
+.pass {
+  background: rgba($color-success, 0.15);
+  color: $color-success;
+}
+
+.fail {
+  background: rgba($color-danger, 0.15);
+  color: $color-danger;
+}
+
+.checkLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  flex: 1;
+}
+
+.checkValue {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-success;
+}
+
+.failValue {
+  color: $color-danger;
+}
+
+.owedSection {
+  margin-top: $spacing-md;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid $color-divider;
+}
+
+.owedTitle {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-sm;
+}
+
+.owedItem {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 0;
+  gap: $spacing-sm;
+}
+
+.owedName {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+  width: 120rpx;
+  flex-shrink: 0;
+}
+
+.owedTreatment {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  flex: 1;
+  @include text-ellipsis;
+}
+
+.owedAmount {
+  font-size: $font-size-sm;
+  color: $color-danger;
+  font-weight: $font-weight-medium;
+  flex-shrink: 0;
+}

@@ -4,10 +4,10 @@ import Taro from '@tarojs/taro';
 import dayjs from 'dayjs';
 import classnames from 'classnames';
 import { useAppStore } from '@/store/useStore';
-import { storeList, dailySummaryData } from '@/data/daily';
-import { anomalyData } from '@/data/anomaly';
+import { storeList, getDailySummary } from '@/data/daily';
 import SummaryCard from '@/components/SummaryCard';
 import CategoryRow from '@/components/CategoryRow';
+import ReviewCard from '@/components/ReviewCard';
 import styles from './index.module.scss';
 
 const formatAmount = (val: number): string => {
@@ -15,19 +15,26 @@ const formatAmount = (val: number): string => {
 };
 
 const DailyPage = () => {
-  const { selectedStoreId, selectedDate, setSelectedStore, setSelectedDate } = useAppStore();
+  const { selectedStoreId, selectedDate, setSelectedStore, setSelectedDate, getUnresolvedCount, getHandoverForDate } = useAppStore();
+  const anomaliesState = useAppStore((s) => s.anomalies);
+  const handoverRecordsState = useAppStore((s) => s.handoverRecords);
   const [storeIndex, setStoreIndex] = useState(
-    storeList.findIndex((s) => s.storeId === selectedStoreId) || 0
+    storeList.findIndex((s) => s.storeId === selectedStoreId) >= 0
+      ? storeList.findIndex((s) => s.storeId === selectedStoreId)
+      : 0
   );
 
   const summary = useMemo(() => {
-    return dailySummaryData[selectedStoreId] || dailySummaryData['store_001'];
-  }, [selectedStoreId]);
+    return getDailySummary(selectedStoreId, selectedDate);
+  }, [selectedStoreId, selectedDate]);
 
   const anomalyCount = useMemo(() => {
-    const records = anomalyData[selectedStoreId] || [];
-    return records.filter((r) => !r.resolved).length;
-  }, [selectedStoreId]);
+    return getUnresolvedCount(selectedStoreId, selectedDate);
+  }, [selectedStoreId, selectedDate, anomaliesState]);
+
+  const handoverRecord = useMemo(() => {
+    return getHandoverForDate(selectedStoreId, selectedDate);
+  }, [selectedStoreId, selectedDate, handoverRecordsState]);
 
   const onStoreChange = (e) => {
     const idx = e.detail.value;
@@ -47,9 +54,38 @@ const DailyPage = () => {
     Taro.switchTab({ url: '/pages/handover/index' });
   };
 
-  const onCategoryClick = (categoryName: string) => {
+  const onCategoryClick = () => {
     Taro.switchTab({ url: '/pages/anomaly/index' });
   };
+
+  if (!summary) {
+    return (
+      <View className={styles.page}>
+        <View className={styles.header}>
+          <View className={styles.selectorRow}>
+            <Picker mode="selector" range={storeList.map((s) => s.storeName)} onChange={onStoreChange} value={storeIndex}>
+              <View className={styles.storePicker}>
+                <Text className={styles.storePickerText}>{storeList[storeIndex]?.storeName} ▾</Text>
+              </View>
+            </Picker>
+            <Picker mode="date" value={selectedDate} onChange={onDateChange}>
+              <View className={styles.datePicker}>
+                <Text className={styles.datePickerText}>{dayjs(selectedDate).format('MM月DD日')} ▾</Text>
+              </View>
+            </Picker>
+          </View>
+          <Text className={styles.headerTitle}>日结概览</Text>
+          <Text className={styles.headerSubtitle}>{dayjs(selectedDate).format('YYYY年MM月DD日')}</Text>
+        </View>
+
+        <View className={styles.emptyContent}>
+          <Text className={styles.emptyIcon}>📋</Text>
+          <Text className={styles.emptyTitle}>该日期暂无数据</Text>
+          <Text className={styles.emptySubtitle}>选择其他日期查看账目汇总</Text>
+        </View>
+      </View>
+    );
+  }
 
   return (
     <View className={styles.page}>
@@ -71,6 +107,14 @@ const DailyPage = () => {
       </View>
 
       <View className={styles.content}>
+        <ReviewCard
+          discrepancy={summary.totalDiscrepancy}
+          owedTotal={summary.totalOwed}
+          owedPatients={summary.owedPatients}
+          unresolvedAnomalyCount={anomalyCount}
+          handoverDone={!!handoverRecord}
+        />
+
         <View className={styles.summaryGrid}>
           <View className={styles.summaryItem}>
             <SummaryCard label="应收总额" value={summary.totalReceivable} type="receivable" />
@@ -110,7 +154,7 @@ const DailyPage = () => {
             <CategoryRow
               key={cat.name}
               category={cat}
-              onClick={() => onCategoryClick(cat.name)}
+              onClick={onCategoryClick}
             />
           ))}
 
@@ -137,7 +181,7 @@ const DailyPage = () => {
           )}
         </View>
         <View className={styles.btnHandover} onClick={goToHandover}>
-          <Text className={styles.btnHandoverText}>去交班</Text>
+          <Text className={styles.btnHandoverText}>{handoverRecord ? '已交班' : '去交班'}</Text>
         </View>
       </View>
     </View>

@@ -24,9 +24,17 @@ export interface DailySummary {
   totalRefund: number;
   totalPrepaidConsumed: number;
   totalDiscrepancy: number;
+  owedPatients: OwedPatient[];
+}
+
+export interface OwedPatient {
+  patientName: string;
+  treatmentItem: string;
+  owedAmount: number;
 }
 
 export type AnomalyType = 'missing_cash' | 'insurance_mismatch' | 'discount_unexplained' | 'payment_gap';
+export type AnomalyStatus = 'pending' | 'followed_up' | 'resolved';
 
 export interface AnomalyRecord {
   id: string;
@@ -39,9 +47,9 @@ export interface AnomalyRecord {
   actualAmount: number;
   discrepancy: number;
   anomalyType: AnomalyType;
+  status: AnomalyStatus;
   description: string;
   messages: AnomalyMessage[];
-  resolved: boolean;
 }
 
 export interface AnomalyMessage {
@@ -68,3 +76,5 @@ export interface HandoverRecord {
   submittedAt: string;
   submittedBy: string;
 }
+
+export type ReviewVerdict = 'clear' | 'caution' | 'blocked';

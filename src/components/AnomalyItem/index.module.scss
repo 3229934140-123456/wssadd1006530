@@ -23,12 +23,15 @@
   display: flex;
   align-items: center;
   gap: $spacing-sm;
+  flex: 1;
+  min-width: 0;
 }
 
 .patientName {
   font-size: $font-size-lg;
   font-weight: $font-weight-semibold;
   color: $color-text-primary;
+  flex-shrink: 0;
 }
 
 .typeTag {
@@ -36,6 +39,7 @@
   padding: 4rpx 12rpx;
   border-radius: $radius-xs;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .missing_cash {
@@ -58,10 +62,34 @@
   color: $color-accent;
 }
 
+.statusTag {
+  font-size: $font-size-xs;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-xs;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.status_pending {
+  background: rgba($color-danger, 0.1);
+  color: $color-danger;
+}
+
+.status_followed_up {
+  background: rgba($color-warning, 0.1);
+  color: $color-warning;
+}
+
+.status_resolved {
+  background: rgba($color-success, 0.1);
+  color: $color-success;
+}
+
 .expandIcon {
   font-size: $font-size-xl;
   color: $color-text-disabled;
   transition: transform $transition-base;
+  flex-shrink: 0;
 }
 
 .expanded {
@@ -245,4 +273,69 @@
   font-size: $font-size-sm;
   color: $color-text-white;
   white-space: nowrap;
+}
+
+.actionRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  margin-top: $spacing-md;
+}
+
+.actionBtnFollow {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-sm;
+  background: rgba($color-warning, 0.1);
+  border-radius: $radius-button;
+  border: 2rpx solid rgba($color-warning, 0.3);
+  transition: all $transition-base;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.actionBtnFollowText {
+  font-size: $font-size-sm;
+  color: $color-warning;
+  font-weight: $font-weight-medium;
+  white-space: nowrap;
+}
+
+.actionBtnResolve {
+  @include button-reset;
+  flex: 1;
+  height: $button-height-sm;
+  background: rgba($color-success, 0.1);
+  border-radius: $radius-button;
+  border: 2rpx solid rgba($color-success, 0.3);
+  transition: all $transition-base;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.actionBtnResolveText {
+  font-size: $font-size-sm;
+  color: $color-success;
+  font-weight: $font-weight-medium;
+  white-space: nowrap;
+}
+
+.resolvedHint {
+  margin-top: $spacing-md;
+  padding: $spacing-sm $spacing-md;
+  background: rgba($color-success, 0.06);
+  border-radius: $radius-sm;
+  text-align: center;
+}
+
+.resolvedHintText {
+  font-size: $font-size-sm;
+  color: $color-success;
+  font-weight: $font-weight-medium;
 }

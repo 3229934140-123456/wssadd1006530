@@ -1,20 +1,21 @@
 import React, { useState } from 'react';
 import { View, Text, Input } from '@tarojs/components';
 import classnames from 'classnames';
-import type { AnomalyRecord, AnomalyMessage } from '@/types/dental';
-import { anomalyTypeLabels } from '@/data/anomaly';
+import type { AnomalyRecord, AnomalyMessage, AnomalyStatus } from '@/types/dental';
+import { anomalyTypeLabels, anomalyStatusLabels } from '@/data/anomaly';
 import styles from './index.module.scss';
 
 interface AnomalyItemProps {
   record: AnomalyRecord;
   onSendMessage: (anomalyId: string, content: string) => void;
+  onUpdateStatus: (anomalyId: string, status: AnomalyStatus) => void;
 }
 
 const formatAmount = (val: number): string => {
   return val.toLocaleString('zh-CN', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 };
 
-const AnomalyItem: React.FC<AnomalyItemProps> = ({ record, onSendMessage }) => {
+const AnomalyItem: React.FC<AnomalyItemProps> = ({ record, onSendMessage, onUpdateStatus }) => {
   const [expanded, setExpanded] = useState(false);
   const [messageText, setMessageText] = useState('');
 
@@ -25,12 +26,15 @@ const AnomalyItem: React.FC<AnomalyItemProps> = ({ record, onSendMessage }) => {
   };
 
   return (
-    <View className={classnames(styles.card, record.resolved && styles.resolved)}>
+    <View className={classnames(styles.card, record.status === 'resolved' && styles.resolved)}>
       <View className={styles.header} onClick={() => setExpanded(!expanded)}>
         <View className={styles.headerLeft}>
           <Text className={styles.patientName}>{record.patientName}</Text>
           <Text className={classnames(styles.typeTag, styles[record.anomalyType])}>
             {anomalyTypeLabels[record.anomalyType]}
+          </Text>
+          <Text className={classnames(styles.statusTag, styles[`status_${record.status}`])}>
+            {anomalyStatusLabels[record.status]}
           </Text>
         </View>
         <Text className={classnames(styles.expandIcon, expanded && styles.expanded)}>›</Text>
@@ -110,6 +114,25 @@ const AnomalyItem: React.FC<AnomalyItemProps> = ({ record, onSendMessage }) => {
               <Text className={styles.sendBtnText}>发送</Text>
             </View>
           </View>
+
+          {record.status !== 'resolved' && (
+            <View className={styles.actionRow}>
+              {record.status === 'pending' && (
+                <View className={styles.actionBtnFollow} onClick={() => onUpdateStatus(record.id, 'followed_up')}>
+                  <Text className={styles.actionBtnFollowText}>标记已跟进</Text>
+                </View>
+              )}
+              <View className={styles.actionBtnResolve} onClick={() => onUpdateStatus(record.id, 'resolved')}>
+                <Text className={styles.actionBtnResolveText}>标记已解决</Text>
+              </View>
+            </View>
+          )}
+
+          {record.status === 'resolved' && (
+            <View className={styles.resolvedHint}>
+              <Text className={styles.resolvedHintText}>✓ 此异常已闭环</Text>
+            </View>
+          )}
         </View>
       )}
     </View>

@@ -244,3 +244,55 @@
   font-weight: $font-weight-semibold;
   white-space: nowrap;
 }
+
+.noDataHint {
+  background: rgba($color-warning, 0.06);
+  border-radius: $radius-md;
+  padding: $spacing-md $spacing-lg;
+  margin-bottom: $spacing-md;
+}
+
+.noDataHintText {
+  font-size: $font-size-sm;
+  color: $color-warning;
+}
+
+.submittedCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+}
+
+.submittedTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-success;
+  margin-bottom: $spacing-md;
+}
+
+.submittedInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rpx 0;
+}
+
+.submittedLabel {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.submittedValue {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.submittedChecks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+  margin-top: $spacing-md;
+}
