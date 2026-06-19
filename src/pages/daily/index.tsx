@@ -15,9 +15,10 @@ const formatAmount = (val: number): string => {
 };
 
 const DailyPage = () => {
-  const { selectedStoreId, selectedDate, setSelectedStore, setSelectedDate, getUnresolvedCount, getHandoverForDate } = useAppStore();
+  const { selectedStoreId, selectedDate, setSelectedStore, setSelectedDate, getUnresolvedCount, getHandoverForDate, getReviewForStore } = useAppStore();
   const anomaliesState = useAppStore((s) => s.anomalies);
   const handoverRecordsState = useAppStore((s) => s.handoverRecords);
+  const reviewRecordsState = useAppStore((s) => s.reviewRecords);
   const [storeIndex, setStoreIndex] = useState(
     storeList.findIndex((s) => s.storeId === selectedStoreId) >= 0
       ? storeList.findIndex((s) => s.storeId === selectedStoreId)
@@ -35,6 +36,10 @@ const DailyPage = () => {
   const handoverRecord = useMemo(() => {
     return getHandoverForDate(selectedStoreId, selectedDate);
   }, [selectedStoreId, selectedDate, handoverRecordsState]);
+
+  const reviewRecord = useMemo(() => {
+    return getReviewForStore(selectedStoreId, selectedDate);
+  }, [selectedStoreId, selectedDate, reviewRecordsState]);
 
   const onStoreChange = (e) => {
     const idx = e.detail.value;
@@ -57,6 +62,17 @@ const DailyPage = () => {
   const onCategoryClick = () => {
     Taro.switchTab({ url: '/pages/anomaly/index' });
   };
+
+  const reviewBanner = useMemo(() => {
+    if (!reviewRecord) return null;
+    if (reviewRecord.status === 'rejected') {
+      return { type: 'rejected' as const, text: reviewRecord.rejectReason };
+    }
+    if (reviewRecord.status === 'approved') {
+      return { type: 'approved' as const, text: `${reviewRecord.reviewer}已于${reviewRecord.reviewedAt}通过复核` };
+    }
+    return { type: 'pending' as const, text: '已提交，等待院长复核' };
+  }, [reviewRecord]);
 
   if (!summary) {
     return (
@@ -107,6 +123,20 @@ const DailyPage = () => {
       </View>
 
       <View className={styles.content}>
+        {reviewBanner && (
+          <View className={classnames(styles.reviewBanner, reviewBanner.type === 'rejected' && styles.reviewBannerRejected, reviewBanner.type === 'approved' && styles.reviewBannerApproved, reviewBanner.type === 'pending' && styles.reviewBannerPending)}>
+            <Text className={classnames(styles.reviewBannerIcon, reviewBanner.type === 'rejected' && styles.reviewBannerRejected, reviewBanner.type === 'approved' && styles.reviewBannerApproved, reviewBanner.type === 'pending' && styles.reviewBannerPending)}>
+              {reviewBanner.type === 'rejected' ? '⚠' : reviewBanner.type === 'approved' ? '✓' : '⏳'}
+            </Text>
+            <View className={styles.reviewBannerContent}>
+              <Text className={classnames(styles.reviewBannerTitle, reviewBanner.type === 'rejected' && styles.reviewBannerRejected, reviewBanner.type === 'approved' && styles.reviewBannerApproved)}>
+                {reviewBanner.type === 'rejected' ? '院长已退回' : reviewBanner.type === 'approved' ? '复核已通过' : '待复核'}
+              </Text>
+              {reviewBanner.text && <Text className={styles.reviewBannerText}>{reviewBanner.text}</Text>}
+            </View>
+          </View>
+        )}
+
         <ReviewCard
           discrepancy={summary.totalDiscrepancy}
           owedTotal={summary.totalOwed}

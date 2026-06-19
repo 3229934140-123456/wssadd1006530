@@ -3,7 +3,8 @@ export default defineAppConfig({
     'pages/daily/index',
     'pages/anomaly/index',
     'pages/handover/index',
-    'pages/mine/index'
+    'pages/review/index',
+    'pages/summary/index'
   ],
   window: {
     backgroundTextStyle: 'light',
@@ -20,7 +21,8 @@ export default defineAppConfig({
       { pagePath: 'pages/daily/index', text: '日结' },
       { pagePath: 'pages/anomaly/index', text: '异常' },
       { pagePath: 'pages/handover/index', text: '交班' },
-      { pagePath: 'pages/mine/index', text: '我的' }
+      { pagePath: 'pages/review/index', text: '复核' },
+      { pagePath: 'pages/summary/index', text: '汇总' }
     ]
   }
 })

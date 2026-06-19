@@ -1,0 +1,295 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 40rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+  padding: 48rpx $page-padding 36rpx;
+  color: $color-text-white;
+}
+
+.headerTitle {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  margin-bottom: 8rpx;
+}
+
+.headerSubtitle {
+  font-size: $font-size-sm;
+  opacity: 0.85;
+}
+
+.dateRow {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+  gap: 12rpx;
+}
+
+.dateLabel {
+  font-size: $font-size-sm;
+  opacity: 0.85;
+}
+
+.dateValue {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: $radius-sm;
+  padding: 6rpx 16rpx;
+}
+
+.statsRow {
+  display: flex;
+  gap: 16rpx;
+  padding: 24rpx $page-padding;
+  margin-top: -16rpx;
+}
+
+.statCard {
+  flex: 1;
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  padding: 20rpx 16rpx;
+  text-align: center;
+  box-shadow: $shadow-card;
+}
+
+.statValue {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.statLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  display: block;
+}
+
+.statBlocked {
+  .statValue { color: $color-danger; }
+}
+
+.statCaution {
+  .statValue { color: $color-warning; }
+}
+
+.statClear {
+  .statValue { color: $color-success; }
+}
+
+.content {
+  padding: 0 $page-padding;
+}
+
+.storeCard {
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: $shadow-card;
+}
+
+.storeCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.storeName {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.verdictBadge {
+  border-radius: $radius-round;
+  padding: 6rpx 20rpx;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+}
+
+.verdictBlocked {
+  background: rgba($color-danger, 0.1);
+  color: $color-danger;
+}
+
+.verdictCaution {
+  background: rgba($color-warning, 0.1);
+  color: $color-warning;
+}
+
+.verdictClear {
+  background: rgba($color-success, 0.1);
+  color: $color-success;
+}
+
+.storeMetrics {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.metric {
+  flex: 1;
+  text-align: center;
+  padding: 12rpx 4rpx;
+  background: $color-bg-page;
+  border-radius: $radius-sm;
+}
+
+.metricValue {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.metricLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  display: block;
+}
+
+.metricDanger {
+  .metricValue { color: $color-danger; }
+}
+
+.reviewStatusRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-top: 1rpx solid $color-divider;
+}
+
+.reviewStatusLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.reviewStatusValue {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.reviewPending {
+  color: $color-warning;
+}
+
+.reviewApproved {
+  color: $color-success;
+}
+
+.reviewRejected {
+  color: $color-danger;
+}
+
+.rejectReason {
+  background: rgba($color-danger, 0.04);
+  border-radius: $radius-sm;
+  padding: 16rpx;
+  margin: 12rpx 0;
+  border-left: 6rpx solid $color-danger;
+}
+
+.rejectReasonLabel {
+  font-size: $font-size-xs;
+  color: $color-danger;
+  font-weight: $font-weight-medium;
+  margin-bottom: 6rpx;
+  display: block;
+}
+
+.rejectReasonText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+}
+
+.actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.btnApprove {
+  flex: 1;
+  height: $button-height-sm;
+  background: $color-primary;
+  color: $color-text-white;
+  border-radius: $radius-sm;
+  @include button-reset;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+}
+
+.btnReject {
+  flex: 1;
+  height: $button-height-sm;
+  background: $color-bg-page;
+  color: $color-danger;
+  border-radius: $radius-sm;
+  @include button-reset;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  border: 2rpx solid rgba($color-danger, 0.3);
+}
+
+.btnDone {
+  width: 100%;
+  height: $button-height-sm;
+  background: $color-bg-page;
+  color: $color-text-tertiary;
+  border-radius: $radius-sm;
+  @include button-reset;
+  font-size: $font-size-md;
+}
+
+.rejectInput {
+  margin-top: 16rpx;
+  background: $color-bg-page;
+  border-radius: $radius-sm;
+  padding: 16rpx;
+  font-size: $font-size-sm;
+  width: 100%;
+  min-height: 120rpx;
+  box-sizing: border-box;
+  color: $color-text-primary;
+  border: 2rpx solid $color-border;
+}
+
+.rejectActions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 12rpx;
+}
+
+.btnCancelReject {
+  flex: 1;
+  height: $button-height-sm;
+  background: $color-bg-page;
+  color: $color-text-secondary;
+  border-radius: $radius-sm;
+  @include button-reset;
+  font-size: $font-size-md;
+}
+
+.btnConfirmReject {
+  flex: 1;
+  height: $button-height-sm;
+  background: $color-danger;
+  color: $color-text-white;
+  border-radius: $radius-sm;
+  @include button-reset;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+}

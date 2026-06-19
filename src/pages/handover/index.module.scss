@@ -296,3 +296,126 @@
   gap: $spacing-xs;
   margin-top: $spacing-md;
 }
+
+.rejectBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  padding: 20rpx;
+  border-radius: $radius-md;
+  background: rgba($color-danger, 0.06);
+  border-left: 6rpx solid $color-danger;
+  margin-bottom: $spacing-md;
+}
+
+.rejectBannerIcon {
+  font-size: $font-size-lg;
+  flex-shrink: 0;
+}
+
+.rejectBannerContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.rejectBannerTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-danger;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.rejectBannerText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+  display: block;
+}
+
+.approvedBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  padding: 20rpx;
+  border-radius: $radius-md;
+  background: rgba($color-success, 0.06);
+  border-left: 6rpx solid $color-success;
+  margin-bottom: $spacing-md;
+}
+
+.approvedBannerIcon {
+  font-size: $font-size-lg;
+  flex-shrink: 0;
+}
+
+.approvedBannerContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.approvedBannerTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-success;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.approvedBannerText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+  display: block;
+}
+
+.pendingBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  padding: 20rpx;
+  border-radius: $radius-md;
+  background: rgba($color-warning, 0.06);
+  border-left: 6rpx solid $color-warning;
+  margin-bottom: $spacing-md;
+}
+
+.pendingBannerIcon {
+  font-size: $font-size-lg;
+  flex-shrink: 0;
+}
+
+.pendingBannerContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.pendingBannerTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-warning;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.pendingBannerText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+  display: block;
+}
+
+.resubmitBtn {
+  @include button-reset;
+  margin-top: $spacing-md;
+  height: $button-height-sm;
+  background: rgba($color-danger, 0.08);
+  border-radius: $radius-sm;
+  border: 2rpx solid rgba($color-danger, 0.2);
+}
+
+.resubmitBtnText {
+  font-size: $font-size-md;
+  color: $color-danger;
+  font-weight: $font-weight-medium;
+}

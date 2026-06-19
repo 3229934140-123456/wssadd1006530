@@ -1,0 +1,211 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 40rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+  padding: 48rpx $page-padding 36rpx;
+  color: $color-text-white;
+}
+
+.headerTitle {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  margin-bottom: 8rpx;
+}
+
+.headerSubtitle {
+  font-size: $font-size-sm;
+  opacity: 0.85;
+}
+
+.dateRow {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+  gap: 12rpx;
+}
+
+.dateLabel {
+  font-size: $font-size-sm;
+  opacity: 0.85;
+}
+
+.dateValue {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: $radius-sm;
+  padding: 6rpx 16rpx;
+}
+
+.totalCard {
+  margin: -16rpx $page-padding 0;
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  padding: 24rpx;
+  box-shadow: $shadow-card;
+}
+
+.totalTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: 16rpx;
+}
+
+.totalMetrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.totalMetric {
+  flex: 1;
+  min-width: 140rpx;
+  text-align: center;
+  padding: 12rpx 4rpx;
+  background: $color-bg-page;
+  border-radius: $radius-sm;
+}
+
+.totalMetricValue {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.totalMetricLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  display: block;
+}
+
+.totalMetricDanger {
+  .totalMetricValue { color: $color-danger; }
+}
+
+.content {
+  padding: 20rpx $page-padding 0;
+}
+
+.storeCard {
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: $shadow-card;
+}
+
+.storeCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.storeName {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.statusTag {
+  font-size: $font-size-xs;
+  padding: 4rpx 16rpx;
+  border-radius: $radius-round;
+  font-weight: $font-weight-medium;
+}
+
+.statusApproved {
+  background: rgba($color-success, 0.1);
+  color: $color-success;
+}
+
+.statusPending {
+  background: rgba($color-warning, 0.1);
+  color: $color-warning;
+}
+
+.statusRejected {
+  background: rgba($color-danger, 0.1);
+  color: $color-danger;
+}
+
+.storeMetrics {
+  display: flex;
+  gap: 12rpx;
+}
+
+.metric {
+  flex: 1;
+  text-align: center;
+  padding: 12rpx 4rpx;
+  background: $color-bg-page;
+  border-radius: $radius-sm;
+}
+
+.metricValue {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.metricLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  display: block;
+}
+
+.metricDanger {
+  .metricValue { color: $color-danger; }
+}
+
+.metricSuccess {
+  .metricValue { color: $color-success; }
+}
+
+.riskBar {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid $color-divider;
+}
+
+.riskLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.riskItems {
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.riskItem {
+  font-size: $font-size-xs;
+  padding: 4rpx 14rpx;
+  border-radius: $radius-round;
+  background: rgba($color-danger, 0.08);
+  color: $color-danger;
+}
+
+.riskItemWarning {
+  background: rgba($color-warning, 0.08);
+  color: $color-warning;
+}
+
+.riskItemSafe {
+  background: rgba($color-success, 0.08);
+  color: $color-success;
+}

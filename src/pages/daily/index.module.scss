@@ -272,3 +272,51 @@
   font-size: $font-size-sm;
   color: $color-text-tertiary;
 }
+
+.reviewBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  padding: 20rpx;
+  border-radius: $radius-md;
+  margin-bottom: $spacing-md;
+}
+
+.reviewBannerRejected {
+  background: rgba($color-danger, 0.06);
+  border-left: 6rpx solid $color-danger;
+}
+
+.reviewBannerApproved {
+  background: rgba($color-success, 0.06);
+  border-left: 6rpx solid $color-success;
+}
+
+.reviewBannerPending {
+  background: rgba($color-warning, 0.06);
+  border-left: 6rpx solid $color-warning;
+}
+
+.reviewBannerIcon {
+  font-size: $font-size-lg;
+  flex-shrink: 0;
+}
+
+.reviewBannerContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.reviewBannerTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.reviewBannerText {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+  display: block;
+}

@@ -14,13 +14,18 @@ const formatAmount = (val: number): string => {
 };
 
 const HandoverPage = () => {
-  const { selectedStoreId, selectedDate, submitHandover, getHandoverForDate, getHandoverRecords } = useAppStore();
+  const { selectedStoreId, selectedDate, submitHandover, getHandoverForDate, getHandoverRecords, getReviewForStore } = useAppStore();
 
   const storeName = storeList.find((s) => s.storeId === selectedStoreId)?.storeName || '';
   const summary = getDailySummary(selectedStoreId, selectedDate);
   const existingHandover = getHandoverForDate(selectedStoreId, selectedDate);
+  const reviewRecord = getReviewForStore(selectedStoreId, selectedDate);
 
   const handoverRecordsState = useAppStore((s) => s.handoverRecords);
+  const reviewRecordsState = useAppStore((s) => s.reviewRecords);
+
+  const isRejected = reviewRecord?.status === 'rejected';
+  const canResubmit = isRejected && !!existingHandover;
 
   const allHistory = useMemo(() => {
     return getHandoverRecords(selectedStoreId);
@@ -36,8 +41,9 @@ const HandoverPage = () => {
         ]
   );
   const [remark, setRemark] = useState(existingHandover?.remark || '');
+  const [resubmitMode, setResubmitMode] = useState(false);
 
-  const submitted = !!existingHandover;
+  const submitted = !!existingHandover && !resubmitMode;
   const allChecked = useMemo(() => checks.every((c) => c.checked), [checks]);
 
   const toggleCheck = (key: string, checked: boolean) => {
@@ -45,13 +51,18 @@ const HandoverPage = () => {
   };
 
   const handleSubmit = () => {
-    if (!allChecked || submitted) return;
+    if (!allChecked || (submitted && !resubmitMode)) return;
     submitHandover(selectedStoreId, storeName, selectedDate, checks, remark, '李院长');
+    setResubmitMode(false);
     Taro.showToast({
-      title: '交班确认成功',
+      title: canResubmit ? '已重新提交复核' : '交班确认成功',
       icon: 'success',
       duration: 2000,
     });
+  };
+
+  const handleResubmit = () => {
+    setResubmitMode(true);
   };
 
   return (
@@ -69,6 +80,36 @@ const HandoverPage = () => {
       </View>
 
       <View className={styles.content}>
+        {isRejected && reviewRecord.rejectReason && !resubmitMode && (
+          <View className={styles.rejectBanner}>
+            <Text className={styles.rejectBannerIcon}>⚠</Text>
+            <View className={styles.rejectBannerContent}>
+              <Text className={styles.rejectBannerTitle}>院长已退回</Text>
+              <Text className={styles.rejectBannerText}>{reviewRecord.rejectReason}</Text>
+            </View>
+          </View>
+        )}
+
+        {reviewRecord?.status === 'approved' && !resubmitMode && (
+          <View className={styles.approvedBanner}>
+            <Text className={styles.approvedBannerIcon}>✓</Text>
+            <View className={styles.approvedBannerContent}>
+              <Text className={styles.approvedBannerTitle}>复核已通过</Text>
+              <Text className={styles.approvedBannerText}>{reviewRecord.reviewer} · {reviewRecord.reviewedAt}</Text>
+            </View>
+          </View>
+        )}
+
+        {reviewRecord?.status === 'pending' && submitted && (
+          <View className={styles.pendingBanner}>
+            <Text className={styles.pendingBannerIcon}>⏳</Text>
+            <View className={styles.pendingBannerContent}>
+              <Text className={styles.pendingBannerTitle}>待院长复核</Text>
+              <Text className={styles.pendingBannerText}>已提交，等待院长远程复核</Text>
+            </View>
+          </View>
+        )}
+
         {summary && (
           <View className={styles.summaryCard}>
             <Text className={styles.summaryTitle}>今日账目速览</Text>
@@ -136,6 +177,11 @@ const HandoverPage = () => {
                 </Text>
               ))}
             </View>
+            {canResubmit && (
+              <View className={styles.resubmitBtn} onClick={handleResubmit}>
+                <Text className={styles.resubmitBtnText}>修改后重新提交</Text>
+              </View>
+            )}
           </View>
         ) : (
           <>
@@ -195,7 +241,7 @@ const HandoverPage = () => {
             onClick={handleSubmit}
           >
             <Text className={styles.submitBtnText}>
-              {allChecked ? '确认交班' : '请完成全部勾选'}
+              {resubmitMode ? '重新提交复核' : allChecked ? '确认交班' : '请完成全部勾选'}
             </Text>
           </View>
         </View>

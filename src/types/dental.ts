@@ -78,3 +78,29 @@ export interface HandoverRecord {
 }
 
 export type ReviewVerdict = 'clear' | 'caution' | 'blocked';
+export type ReviewStatus = 'pending' | 'approved' | 'rejected';
+
+export interface ReviewRecord {
+  id: string;
+  storeId: string;
+  storeName: string;
+  date: string;
+  status: ReviewStatus;
+  verdict: ReviewVerdict;
+  reviewer: string;
+  reviewedAt: string;
+  rejectReason: string;
+}
+
+export interface StoreSummary {
+  storeId: string;
+  storeName: string;
+  totalReceivable: number;
+  totalReceived: number;
+  totalDiscrepancy: number;
+  totalOwed: number;
+  unresolvedAnomalyCount: number;
+  handoverDone: boolean;
+  reviewStatus: ReviewStatus;
+  verdict: ReviewVerdict;
+}
